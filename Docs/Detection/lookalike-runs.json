@@ -1,0 +1,304 @@
+{
+ "engine": {
+  "before": "753fe2a",
+  "after": "42177a5"
+ },
+ "howEachSetWasRead": {
+  "calibrationCorpus": "the shapes were explored on it before the change was written",
+  "raidSample": "the shapes were explored on it before the change was written",
+  "otherRaidRows train_none.csv": "read once with an earlier version; what it reported changed the rule",
+  "otherRaidRows test_none.csv and extra_none.csv": "first read with a later version, still before the present one was written",
+  "otherAlphabets": "added after review found an earlier version reporting Russian and Greek prose; the rule was changed until it added no report to these",
+  "attacks": "the recovery the change was written to give"
+ },
+ "calibrationCorpus": {
+  "texts": 307,
+  "recordChanged": 0,
+  "strongCountChanged": 0,
+  "systematicChanged": 0,
+  "weakReportAdded": 0,
+  "reportedForTheFirstTime": 0,
+  "scoreOrRulesChanged": 0,
+  "holdAnyArtifactBefore": 7
+ },
+ "raidSample": {
+  "texts": 30971,
+  "recordChanged": 0,
+  "strongCountChanged": 0,
+  "systematicChanged": 0,
+  "weakReportAdded": 0,
+  "reportedForTheFirstTime": 0,
+  "scoreOrRulesChanged": 0,
+  "holdAnyArtifactBefore": 190
+ },
+ "otherRaidRows": {
+  "rowsRead": {
+   "train_none.csv": {
+    "machine": 437014
+   },
+   "test_none.csv": {
+    "unlabelled": 56000
+   },
+   "extra_none.csv": {
+    "human": 4855,
+    "machine": 165070
+   }
+  },
+  "examined": "rows outside the sample holding a character from the scanner's lookalike table or its styled-Latin blocks (a prefilter: a row can hold an unassigned codepoint of those blocks)",
+  "bySplitAndClass": {
+   "extra_none.csv / human": {
+    "texts": 23,
+    "recordChanged": 2,
+    "strongCountChanged": 0,
+    "systematicChanged": 0,
+    "weakReportAdded": 2,
+    "reportedForTheFirstTime": 1,
+    "scoreOrRulesChanged": 0
+   },
+   "extra_none.csv / machine": {
+    "texts": 2744,
+    "recordChanged": 72,
+    "strongCountChanged": 0,
+    "systematicChanged": 0,
+    "weakReportAdded": 72,
+    "reportedForTheFirstTime": 59,
+    "scoreOrRulesChanged": 0
+   },
+   "test_none.csv / unlabelled": {
+    "texts": 186,
+    "recordChanged": 1,
+    "strongCountChanged": 0,
+    "systematicChanged": 0,
+    "weakReportAdded": 1,
+    "reportedForTheFirstTime": 1,
+    "scoreOrRulesChanged": 0
+   },
+   "train_none.csv / machine": {
+    "texts": 1513,
+    "recordChanged": 5,
+    "strongCountChanged": 0,
+    "systematicChanged": 0,
+    "weakReportAdded": 5,
+    "reportedForTheFirstTime": 0,
+    "scoreOrRulesChanged": 0
+   }
+  },
+  "humanOrUnlabelledThatChanged": [
+   {
+    "id": "10ccf832-9a2f-4299-9606-3d68c8c0f14f",
+    "split": "extra_none.csv",
+    "class": "human",
+    "domain": "czech",
+    "strongCountChanged": false,
+    "systematicChanged": false,
+    "weakReportAdded": true,
+    "reportedForTheFirstTime": false,
+    "scoreOrRulesChanged": false,
+    "weakAfter": 9
+   },
+   {
+    "id": "4c56f197-11c8-44e4-9532-05029a2edd91",
+    "split": "test_none.csv",
+    "class": "unlabelled",
+    "domain": "",
+    "strongCountChanged": false,
+    "systematicChanged": false,
+    "weakReportAdded": true,
+    "reportedForTheFirstTime": true,
+    "scoreOrRulesChanged": false,
+    "weakAfter": 5
+   },
+   {
+    "id": "db258586-40ed-42bc-8efd-2c4d2c6bf370",
+    "split": "extra_none.csv",
+    "class": "human",
+    "domain": "czech",
+    "strongCountChanged": false,
+    "systematicChanged": false,
+    "weakReportAdded": true,
+    "reportedForTheFirstTime": true,
+    "scoreOrRulesChanged": false,
+    "weakAfter": 1
+   }
+  ]
+ },
+ "otherAlphabets": {
+  "bul_news_2022_10K": {
+   "texts": 10000,
+   "recordChanged": 0,
+   "strongCountChanged": 0,
+   "systematicChanged": 0,
+   "weakReportAdded": 0,
+   "reportedForTheFirstTime": 0,
+   "scoreOrRulesChanged": 0,
+   "holdALatinWordOfTwoLettersOrMore": 429,
+   "heldAnyArtifactBefore": 11,
+   "heldAStrongOneBefore": 9,
+   "systematicBefore": 3
+  },
+  "ell_news_2023_10K": {
+   "texts": 10000,
+   "recordChanged": 0,
+   "strongCountChanged": 0,
+   "systematicChanged": 0,
+   "weakReportAdded": 0,
+   "reportedForTheFirstTime": 0,
+   "scoreOrRulesChanged": 0,
+   "holdALatinWordOfTwoLettersOrMore": 1375,
+   "heldAnyArtifactBefore": 23,
+   "heldAStrongOneBefore": 22,
+   "systematicBefore": 0
+  },
+  "rus_news_2023_10K": {
+   "texts": 10000,
+   "recordChanged": 0,
+   "strongCountChanged": 0,
+   "systematicChanged": 0,
+   "weakReportAdded": 0,
+   "reportedForTheFirstTime": 0,
+   "scoreOrRulesChanged": 0,
+   "holdALatinWordOfTwoLettersOrMore": 702,
+   "heldAnyArtifactBefore": 34,
+   "heldAStrongOneBefore": 7,
+   "systematicBefore": 1
+  },
+  "ukr_news_2023_10K": {
+   "texts": 10000,
+   "recordChanged": 0,
+   "strongCountChanged": 0,
+   "systematicChanged": 0,
+   "weakReportAdded": 0,
+   "reportedForTheFirstTime": 0,
+   "scoreOrRulesChanged": 0,
+   "holdALatinWordOfTwoLettersOrMore": 665,
+   "heldAnyArtifactBefore": 13,
+   "heldAStrongOneBefore": 6,
+   "systematicBefore": 0
+  }
+ },
+ "attacks": {
+  "alternative_spelling": {
+   "texts": 2000,
+   "recordChanged": 0,
+   "strongCountChanged": 0,
+   "systematicChanged": 0,
+   "weakReportAdded": 0,
+   "reportedForTheFirstTime": 0,
+   "scoreOrRulesChanged": 0
+  },
+  "article_deletion": {
+   "texts": 2000,
+   "recordChanged": 0,
+   "strongCountChanged": 0,
+   "systematicChanged": 0,
+   "weakReportAdded": 0,
+   "reportedForTheFirstTime": 0,
+   "scoreOrRulesChanged": 0
+  },
+  "homoglyph": {
+   "texts": 2000,
+   "recordChanged": 1995,
+   "strongCountChanged": 0,
+   "systematicChanged": 0,
+   "weakReportAdded": 1995,
+   "reportedForTheFirstTime": 1,
+   "scoreOrRulesChanged": 145,
+   "textsMissingAWordRuleTheUnattackedTextFired": {
+    "before": 145,
+    "after": 1
+   },
+   "rulesMissedBefore": {
+    "lex.crucial": 29,
+    "rhet.weasel-attribution": 15,
+    "lex.moreover": 14,
+    "lex.intricate": 14,
+    "syn.serves-as": 13,
+    "syn.testament-to": 11,
+    "lex.comprehensive": 11,
+    "lex.beacon": 9,
+    "lex.facilitate": 8,
+    "lex.pivotal": 7,
+    "rhet.when-it-comes": 6,
+    "lex.elevate": 3,
+    "rhet.on-one-hand": 3,
+    "rhet.end-of-day": 3,
+    "rhet.in-this-article": 3,
+    "lex.empower": 2,
+    "syn.plays-role": 2,
+    "rhet.throat-clearing": 2,
+    "chat.signoff": 2,
+    "lex.notably": 1,
+    "rhet.in-todays": 1,
+    "rhet.the-reality-is": 1,
+    "rhet.at-its-core": 1
+   },
+   "rulesMissedAfter": {
+    "rhet.throat-clearing": 1
+   },
+   "scoreEqualToTheUnattackedText": {
+    "before": 1854,
+    "after": 1999
+   },
+   "machineMeanScore": {
+    "unattacked": 20.61,
+    "before": 20.08,
+    "after": 20.61
+   },
+   "reportedStrong": {
+    "before": {
+     "machine": 0.997,
+     "human": 0.998
+    },
+    "after": {
+     "machine": 0.997,
+     "human": 0.998
+    }
+   }
+  },
+  "insert_paragraphs": {
+   "texts": 2000,
+   "recordChanged": 0,
+   "strongCountChanged": 0,
+   "systematicChanged": 0,
+   "weakReportAdded": 0,
+   "reportedForTheFirstTime": 0,
+   "scoreOrRulesChanged": 0
+  },
+  "number": {
+   "texts": 2000,
+   "recordChanged": 0,
+   "strongCountChanged": 0,
+   "systematicChanged": 0,
+   "weakReportAdded": 0,
+   "reportedForTheFirstTime": 0,
+   "scoreOrRulesChanged": 0
+  },
+  "upper_lower": {
+   "texts": 2000,
+   "recordChanged": 0,
+   "strongCountChanged": 0,
+   "systematicChanged": 0,
+   "weakReportAdded": 0,
+   "reportedForTheFirstTime": 0,
+   "scoreOrRulesChanged": 0
+  },
+  "whitespace": {
+   "texts": 2000,
+   "recordChanged": 0,
+   "strongCountChanged": 0,
+   "systematicChanged": 0,
+   "weakReportAdded": 0,
+   "reportedForTheFirstTime": 0,
+   "scoreOrRulesChanged": 0
+  },
+  "zero_width_space": {
+   "texts": 2000,
+   "recordChanged": 0,
+   "strongCountChanged": 0,
+   "systematicChanged": 0,
+   "weakReportAdded": 0,
+   "reportedForTheFirstTime": 0,
+   "scoreOrRulesChanged": 0
+  }
+ }
+}
