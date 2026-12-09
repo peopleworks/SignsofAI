@@ -18,7 +18,9 @@
         <div class="artifacts-head">
             <h3><Icon Name="hidden" /> @L["artifacts.title"]</h3>
             <span class="chip @(Systematic ? "chip-strong" : "")">
-                @L[Systematic ? "artifacts.pattern.systematic" : "artifacts.pattern.incidental"]
+                @L[Systematic ? "artifacts.pattern.systematic"
+                   : OnlyReadable ? "artifacts.pattern.readable"
+                   : AnyReadable ? "artifacts.pattern.present" : "artifacts.pattern.incidental"]
             </span>
             <button class="ghost small" @onclick="@(() => _explain = true)">
                 <Icon Name="lightbulb" /> @L["artifacts.explain"]
@@ -46,7 +48,7 @@
                             @g.CharacterName
                             @if (g.LooksLike is not null)
                             {
-                                <span class="lookslike">@L.F("artifacts.lookslike", g.LooksLike)</span>
+                                <span class="lookslike">@L.F(g.IsStrong ? "artifacts.lookslike" : "artifacts.readsas", g.LooksLike)</span>
                             }
                         </td>
                         <td class="num">@g.Count</td>
@@ -100,4 +102,15 @@
     private bool _explain;
 
     private bool Systematic => Report.Pattern == ArtifactPattern.Systematic;
+
+    /// <summary>
+    /// Only letters that may be ordinary writing in another alphabet. "Not spread" would be false for a
+    /// student who quotes their language in every paragraph, so the chip says what they are instead.
+    /// </summary>
+    private bool OnlyReadable => Report.Occurrences.All(Readable);
+
+    /// <summary>Such letters beside other artifacts: "not spread" may be false for them, so the chip only says "present".</summary>
+    private bool AnyReadable => Report.Occurrences.Any(Readable);
+
+    private static bool Readable(ArtifactOccurrence o) => o.Kind == ArtifactKind.LookalikeLetter && !o.IsStrong;
 }

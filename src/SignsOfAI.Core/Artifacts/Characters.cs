@@ -12,6 +12,8 @@ namespace SignsOfAI.Core.Artifacts;
 /// mapping would weaken a check without anyone noticing. Every string a reader ever sees still comes
 /// from the packs, so translating and rewording needs no compiler.
 /// </summary>
+internal enum LookalikeSource { Cyrillic, Greek, Armenian, Phonetic, StyledLatin, Other }
+
 internal static class Characters
 {
     /// <summary>Formats a codepoint the way the standard writes it, so it can be looked up.</summary>
@@ -172,6 +174,30 @@ internal static class Characters
             ? folded[0]
             : null;
     }
+
+    /// <summary>The alphabet a lookalike is borrowed from, so a word can tell one alphabet from a mixture.</summary>
+    public static LookalikeSource SourceOf(int cp) => cp switch
+    {
+        // Extended-B and -C. Extended-A (U+2DE0–2DFF) is combining marks, which are never part of a
+        // run of letters, so listing it would promise a protection it cannot give.
+        >= 0x0400 and <= 0x052F or >= 0x1C80 and <= 0x1C8F or >= 0xA640 and <= 0xA69F => LookalikeSource.Cyrillic,
+        >= 0x0370 and <= 0x03FF or >= 0x1F00 and <= 0x1FFF => LookalikeSource.Greek, // and polytonic
+        >= 0x0530 and <= 0x058F or >= 0xFB13 and <= 0xFB17 => LookalikeSource.Armenian, // and ligatures
+        >= 0x0250 and <= 0x02AF => LookalikeSource.Phonetic,
+        _ when IsStyledLatinBlock(cp) => LookalikeSource.StyledLatin,
+        _ => LookalikeSource.Other,
+    };
+
+    /// <summary>
+    /// A lower-case Greek letter. Greek is the alphabet whose own words are most often spelled
+    /// entirely in letters on the table (και, το, κρανιον), and its lower case is how science names
+    /// a variable, so the scanner reads these more cautiously than any other lookalike.
+    /// </summary>
+    public static bool IsLowerCaseGreek(int cp) =>
+        cp is >= 0x0370 and <= 0x03FF && Rune.IsLower(new Rune(cp));
+
+    /// <summary>GREEK CAPITAL LETTER UPSILON: in mathematical type it does not look like Y, and it names sets.</summary>
+    public const int GreekCapitalUpsilon = 0x03A5;
 
     // ---- names ---------------------------------------------------------------------------------
 

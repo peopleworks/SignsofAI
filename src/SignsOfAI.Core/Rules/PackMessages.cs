@@ -31,14 +31,17 @@ public static class PackMessages
     public const string ArtifactInvisible = "artifact.invisible";
     public const string ArtifactBidi = "artifact.bidi";
     public const string ArtifactLookalike = "artifact.lookalike";
+    public const string ArtifactLookalikeReadsAs = "artifact.lookalike-reads-as";
     public const string ArtifactSpace = "artifact.space";
     public const string ArtifactSoftHyphen = "artifact.soft-hyphen";
     public const string ArtifactVariationSelector = "artifact.variation-selector";
     public const string ArtifactPrivateUse = "artifact.private-use";
     public const string ArtifactTag = "artifact.tag";
     public const string ArtifactSummaryIncidental = "artifact.summary.incidental";
+    public const string ArtifactSummaryReadsAs = "artifact.summary.reads-as";
     public const string ArtifactSummarySystematic = "artifact.summary.systematic";
     public const string ArtifactAdvice = "artifact.advice";
+    public const string ArtifactAdviceReadsAs = "artifact.advice.reads-as";
 
     // The citation report. Same standard as the artifact wording: it describes what the document says
     // about its own sources and stops there. "Missing from the bibliography" is a fact; "invented" is
@@ -85,14 +88,17 @@ public static class PackMessages
         [ArtifactInvisible] = 2,            // {0} codepoint, {1} character name
         [ArtifactBidi] = 2,
         [ArtifactLookalike] = 4,            // {0} codepoint, {1} name, {2} the Latin letter, {3} the word
+        [ArtifactLookalikeReadsAs] = 4,     // the same, for a word that may be in another alphabet
         [ArtifactSpace] = 2,
         [ArtifactSoftHyphen] = 2,
         [ArtifactVariationSelector] = 2,
         [ArtifactPrivateUse] = 2,
         [ArtifactTag] = 2,
         [ArtifactSummaryIncidental] = 1,    // {0} how many
+        [ArtifactSummaryReadsAs] = 1,       // {0} how many letters can be read as Latin ones
         [ArtifactSummarySystematic] = 3,    // {0} how many, {1} sections affected, {2} sections total
         [ArtifactAdvice] = 0,
+        [ArtifactAdviceReadsAs] = 0,
         [CitationNotListed] = 1,            // {0} the citation
         [CitationNumberNotListed] = 2,      // {0} the number cited, {1} how many entries exist
         [CitationNotCited] = 1,             // {0} the entry
@@ -136,11 +142,19 @@ public static class PackMessages
         [ArtifactBidi] = "{1} ({0}): a control character that can make the displayed text differ from the stored text.",
         [ArtifactLookalike] = "“{3}” contains {1} ({0}) where the Latin letter “{2}” belongs. " +
                               "The two are indistinguishable on screen.",
+        [ArtifactLookalikeReadsAs] = "“{3}” has {1} ({0}), which is not the Latin letter “{2}” but can be read as it. " +
+                                     "If the word was meant in another alphabet, nothing is wrong.",
         [ArtifactSpace] = "{1} ({0}) in place of an ordinary space.",
         [ArtifactSoftHyphen] = "{1} ({0}): an invisible hyphenation point, routine in text copied out of a PDF.",
         [ArtifactVariationSelector] = "{1} ({0}): a rendering modifier attached to something that is not an emoji.",
         [ArtifactPrivateUse] = "{1} ({0}): a codepoint with no meaning outside the font that defined it.",
         [ArtifactTag] = "{1} ({0}): an invisible character of the kind used to carry hidden text alongside visible text.",
+        [ArtifactSummaryReadsAs] = "Letters from another alphabet that can be read as Latin ones: {0}. Writing that " +
+                                   "quotes another language has them, so does a word typed with the keyboard set to " +
+                                   "another alphabet, and so does text in which letters were replaced.",
+        [ArtifactAdviceReadsAs] = "This says nothing about who wrote the text, and it is not evidence of dishonesty. " +
+                                  "A quotation or a slip of the keyboard needs no explanation; if neither fits, ask " +
+                                  "the writer how the document was produced.",
         [ArtifactSummaryIncidental] = "{0} unusual characters, not spread through the document. " +
                                       "Copying from a web page or a PDF produces these.",
         [ArtifactSummarySystematic] = "{0} characters that typing does not produce, spread across {1} of {2} " +

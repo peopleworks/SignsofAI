@@ -18,12 +18,16 @@ public static class ArtifactTools
 {
     [McpServerTool(Name = "inspect_characters", ReadOnly = true),
      Description("""
-        Reports characters present in a text that typing does not produce: invisible/zero-width characters,
-        letters borrowed from another alphabet to impersonate Latin ones (a Cyrillic "а" for an "a"), text
-        direction controls, and hidden tag characters. Tools that rewrite text to defeat AI detectors insert
-        these deliberately. Returns the exact codepoint, line and column of every occurrence, plus whether they
-        are clustered (which ordinary copy-paste from a web page or a PDF produces) or spread through the whole
-        document (which is what a rewriting tool leaves behind). Language-independent and fully offline.
+        Reports unusual characters in a text: invisible/zero-width characters, letters of another alphabet
+        standing where Latin ones would (a Cyrillic "а" for an "a"), text direction controls, and hidden tag
+        characters. Tools that rewrite text to defeat AI detectors insert these deliberately. Returns the exact
+        codepoint, line and column of every occurrence. Occurrences with isStrong true are ones typing does not
+        produce; only those decide the pattern: "Systematic" when they are spread through the whole document
+        (what a rewriting tool leaves behind), "Incidental" otherwise. Occurrences with isStrong false are
+        things ordinary writing produces: spaces and soft hyphens from copy-paste, and, for a lookalike letter,
+        one that can be read as Latin but may be the writer's own alphabet (a quoted Cyrillic "а", a slip of
+        the keyboard). Relay each occurrence's own message and the summary rather than the pattern alone:
+        "Incidental" says nothing about how weak occurrences are distributed. Language-independent and fully offline.
         This is a checkable fact about a file, NOT proof of dishonesty and NOT a claim about who wrote the text:
         legitimate documents pick these up from PDFs, web pages and multilingual writing. The correct response
         to a finding is to ask the writer how the document was produced.
@@ -48,13 +52,14 @@ public static class ArtifactTools
                 .ToList(),
             report.Occurrences
                 .Select(o => new CharacterAt(o.Kind.ToString(), o.CodePoint, o.CharacterName,
-                    o.LooksLike, o.Word, o.Line, o.Column, o.Span.Start, o.IsStrong))
+                    o.LooksLike, o.Word, o.Line, o.Column, o.Span.Start, o.IsStrong, o.Message))
                 .ToList());
     }
 }
 
-/// <param name="Pattern">"None", "Incidental" (clustered) or "Systematic" (spread through the document).</param>
-/// <param name="StrongCount">Occurrences of the kinds that ordinary copy-paste does not produce.</param>
+/// <param name="Pattern">"None", "Systematic" (strong occurrences spread through the document) or "Incidental" (anything else).</param>
+/// <param name="StrongCount">Occurrences that typing does not produce. For a lookalike letter that depends on its word, not on the character.</param>
+/// <param name="SectionsAffected">Sections holding a strong occurrence; weak ones are not counted here.</param>
 public sealed record CharacterReport(
     string Pattern,
     int Count,
@@ -70,6 +75,7 @@ public sealed record CharacterGroup(
     string Kind, string CodePoint, string CharacterName, string? LooksLike, int Count, bool IsStrong);
 
 /// <param name="Line">1-based, so it matches what a text editor shows.</param>
+/// <param name="Message">What can be said about this occurrence, in the requested language.</param>
 public sealed record CharacterAt(
     string Kind, string CodePoint, string CharacterName, string? LooksLike, string? Word,
-    int Line, int Column, int Offset, bool IsStrong);
+    int Line, int Column, int Offset, bool IsStrong, string Message);
