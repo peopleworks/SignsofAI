@@ -446,12 +446,14 @@ siete detectores publicados **también funcionaba con el mío** — y el cierre 
 diseño: el reporte de artefactos **no toca la puntuación**, porque un porcentaje se discute y un
 carácter en una línea y una columna no.
 
-Puntajes en su propio pie: **EN 14/100 · variabilidad 0.70 · 13 señales**, **ES 11/100 ·
-variabilidad 0.68 · 13 señales**. Y hay un detalle que no se podía planear: **los dos artículos
-disparan su propia comprobación nueva**, porque llevan letras cirílicas de verdad en los ejemplos
-(EN 4, ES 3, agrupadas en dos sitios → *presentes, sin repartirse*). Está dicho en el pie y
-**no hay que quitarlas**: borrarlas para sacar un reporte limpio sería justo la jugada que el
-artículo critica.
+Puntajes en su propio pie, medidos con la 0.8.2: **EN 13/100 · variabilidad 0.71 · 13 señales**,
+**ES 11/100 · variabilidad 0.68 · 13 señales**. Y hay un detalle que no se podía planear: **los dos
+artículos disparan su propia comprobación**, porque llevan letras cirílicas de verdad en los
+ejemplos (EN 4, ES 3, agrupadas en dos sitios → *sin repartirse por el documento*). Desde la 0.8.2
+el reporte añade además dos **notas débiles**, donde el artículo nombra una letra cirílica suelta
+(líneas 25 y 47): «puede leerse como latina, y puede ser simplemente otro alfabeto». Las dos cosas
+están dichas en el pie y **no hay que quitar las letras**: borrarlas para sacar un reporte limpio
+sería justo la jugada que el artículo critica.
 
 **Cuarto artículo — las fuentes.** El de público más docente de los cuatro, y el que mejor funciona
 en una sala: abre con salida real de la herramienta diciendo **0/100, cero señales**, y sigue con las

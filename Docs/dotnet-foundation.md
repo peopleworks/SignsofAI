@@ -7,7 +7,7 @@ the claims are checkable rather than asserted. Each row says where the evidence 
 Application filed 2026-08-01: [dotnet-foundation/projects#545](https://github.com/dotnet-foundation/projects/issues/545).
 Transfer model: **Contribution** — the copyright stays with PeopleWorks. Trademarks: **Licensed**.
 
-Last reviewed: 2026-09-16, at version 0.8.1 and desktop 0.8.1. The figures below are dated to that review, not
+Last reviewed: 2026-12-09, at version 0.8.2 and desktop 0.8.2. The figures below are dated to that review, not
 kept live; the application itself was filed at 0.2.1 and has had no reply.
 
 ## Suitability
@@ -45,7 +45,7 @@ kept live; the application itself was filed at 0.2.1 and has had no reply.
 | Public homepage with status and purpose | Met | <https://peopleworks.github.io/SignsofAI/> — the live application is the homepage. |
 | Public issue tracker | Met | GitHub Issues, with templates under `.github/ISSUE_TEMPLATE`. |
 | Published security policy | Met | `SECURITY.md` |
-| Public communication channel with maintainers | Met | GitHub Issues, and GitHub Discussions — including a *False positives* category, which is where a rule that misfires gets reported. The tool has no server and no telemetry, so a reported false positive is the only signal that comes *from users*. The rate itself is measured independently: `Docs/CALIBRATION.md` runs the engine over 296 texts written before 2022 and publishes how many it flags — 2 of 296 at the recommended threshold, with the interval. |
+| Public communication channel with maintainers | Met | GitHub Issues, and GitHub Discussions — including a *False positives* category, which is where a rule that misfires gets reported. The tool has no server and no telemetry, so a reported false positive is the only signal that comes *from users*. The rate itself is measured independently: `Docs/CALIBRATION.md` runs the engine over 296 texts written before 2022 and publishes how many it flags — 2 of 296 at the recommended threshold, with the interval. The other half, how much machine-written text the score separates, is measured on a public benchmark in `Docs/DETECTION.md`, with the predictions committed before the run. |
 | Publicly reviewable and contributable documentation | Met | `README.md`, `Docs/`, and the in-product explanations — every finding the analyzer reports links to the catalog entry that justifies it. |
 | Code of Conduct | Met | `CODE_OF_CONDUCT.md` (Contributor Covenant); to be relinked to the .NET Foundation Code of Conduct on onboarding. |
 | Account/organization 2FA | Met | Enabled on the PeopleWorks GitHub account, confirmed by the account owner. |
@@ -66,7 +66,7 @@ funding for. Either way SmartScreen reputation accrues with download history rat
 file is signed. Each release publishes a SHA-256, so a download can be verified against what this
 repository built — which is not a substitute for a signature.
 
-**One contributor.** 245 commits on `main` as of 2026-09-16, all by the project lead, first commit
+**One contributor.** 261 commits on `main` as of 2026-12-09, all by the project lead, first commit
 2026-07-05. The project can
 show that it is *built* for contribution — JSON rule packs, a translation guide, issue and PR
 templates — but it cannot yet show contributors it has promoted, so the reasonable outcome of an

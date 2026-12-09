@@ -178,7 +178,7 @@ dotnet tool install --global SignsOfAI.Mcp # …or install `signsofai-mcp` once
 |---|---|---|
 | A calibrated 0–100 score, findings, each with a fix | `analyze_ai_writing` | on the machine |
 | Did two documents share passages? Shows the passages | `check_originality` | on the machine |
-| Characters typing cannot produce — zero-width, homoglyphs, hidden tags | `inspect_characters` | on the machine |
+| Characters typing cannot produce — zero-width, homoglyphs, hidden tags — and, as a weaker note, letters that may just be another alphabet | `inspect_characters` | on the machine |
 | Where a document contradicts its own reference list | `check_citations` | on the machine |
 | How a piece sits against the same person's earlier work | `compare_to_baseline` | on the machine |
 | Search the catalog of tells, EN/ES | `search_catalog` | on the machine |
