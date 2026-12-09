@@ -472,15 +472,26 @@ static void PrintArtifacts(ArtifactReport report, Func<string, int, string> Col,
     if (!report.Any) return;
 
     bool systematic = report.Pattern == ArtifactPattern.Systematic;
+    // Letters that may be ordinary writing in another alphabet: "not spread" would be false for an
+    // essay that quotes one in every paragraph, so the label says what they are.
+    static bool Readable(ArtifactOccurrence o) => o.Kind == ArtifactKind.LookalikeLetter && !o.IsStrong;
+    var readable = report.Occurrences.Where(Readable).ToList();
+    bool onlyReadable = readable.Count == report.Count;
     Console.WriteLine();
     Console.WriteLine("     " + Bold("Character artifacts") + "  " +
-                      Col(systematic ? "spread through the document" : "present, not spread",
+                      Col(systematic ? "spread through the document"
+                          : onlyReadable ? "letters that read as Latin"
+                          : readable.Count > 0 ? "present" : "present, not spread",
                           systematic ? 33 : 90));
     Console.WriteLine(Col($"     {report.Summary}", 90));
 
     foreach (var g in report.Groups)
     {
-        var looks = g.LooksLike is null ? "" : $"  looks like \"{g.LooksLike}\"";
+        // The same codepoint can be a substitution in one word and a quoted letter in the next, so the
+        // two rows have to differ in words.
+        var looks = g.LooksLike is null ? ""
+            : g.IsStrong ? $"  looks like \"{g.LooksLike}\""
+            : $"  can be read as \"{g.LooksLike}\"; may be ordinary writing in another alphabet";
         Console.WriteLine($"       {g.CodePoint,-8} {g.CharacterName}{looks}  ×{g.Count}");
     }
 
@@ -489,6 +500,12 @@ static void PrintArtifacts(ArtifactReport report, Func<string, int, string> Col,
         Console.WriteLine(Col("       at " +
             string.Join(" · ", first.Select(o => $"line {o.Line}, col {o.Column}")) +
             (report.StrongCount > first.Count ? $" · +{report.StrongCount - first.Count} more" : ""), 90));
+
+    // A claim nobody can check is not a fact, so the weaker ones get their positions too.
+    if (readable.Count > 0)
+        Console.WriteLine(Col("       read as Latin at " +
+            string.Join(" · ", readable.Take(6).Select(o => $"line {o.Line}, col {o.Column}")) +
+            (readable.Count > 6 ? $" · +{readable.Count - 6} more" : ""), 90));
 
     Console.WriteLine(Col($"     {report.Advice}", 90));
 }

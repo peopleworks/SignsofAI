@@ -84,6 +84,49 @@ $PY -I tools/raid/report.py --commit <engine commit> --run-date <YYYY-MM-DD>
 Step 2 prints an id fingerprint. If yours matches the one in `Docs/Detection/sample.json`, you scored
 the same texts.
 
+## After the run: the scanner change
+
+The run found words the scanner neither reported nor restored under the homoglyph attack. The change
+that followed was compared by scoring the same texts with the engine before and after it and lining the
+two runs up (`Docs/Detection/lookalike-runs.json`): the texts this page measured, RAID's other splits,
+news sentences in Cyrillic and Greek, and the attacked texts. Part of each of those also shaped the
+change; the docstring of `lookalike_runs.py` says which was read when. What the comparison keeps apart
+is the strong report, which the change is meant to leave alone, and the weaker reports it adds.
+
+```sh
+curl -L -o temp/raid/data/test_none.csv  https://dataset.raid-bench.xyz/test_none.csv    # 81 MB
+curl -L -o temp/raid/data/extra_none.csv https://dataset.raid-bench.xyz/extra_none.csv   # 257 MB
+
+# Two builds of the calibration tool: the commit before the change, and the change
+git worktree add temp/scanfix/src-before <commit before>
+dotnet build temp/scanfix/src-before/tools/SignsOfAI.Calibration -c Release -o temp/scanfix/before-cal
+dotnet build tools/SignsOfAI.Calibration -c Release -o temp/scanfix/after-cal
+
+# RAID's other rows: outside the sample, holding a character from the scanner's table or styled-Latin blocks
+$PY -I tools/raid/lookalike_runs.py select --characters src/SignsOfAI.Core/Artifacts/Characters.cs \
+    --sample-csv temp/raid/out/sample.csv \
+    --csv temp/raid/data/train_none.csv temp/raid/data/test_none.csv temp/raid/data/extra_none.csv \
+    --out temp/scanfix/heldout.jsonl --meta temp/scanfix/heldout-meta.json
+
+# Prose in other alphabets: Leipzig news sentences (https://wortschatz-leipzig.de), unpacked into one folder:
+#   rus_news_2023_10K, ukr_news_2023_10K, bul_news_2022_10K, ell_news_2023_10K
+#   from https://downloads.wortschatz-leipzig.de/corpora/<name>.tar.gz
+$PY -I tools/raid/lookalike_runs.py sentences --dir temp/scanfix/leipzig --out temp/scanfix/other-alphabets.jsonl
+
+# The calibration corpus as JSONL (id = file name without .txt), then every set through both builds:
+#   calibration.jsonl, temp/raid/out/sample.jsonl, heldout.jsonl, temp/raid/out/attacks/attacked.jsonl,
+#   other-alphabets.jsonl -> temp/scanfix/<set>.before.jsonl and <set>.after.jsonl
+#   (sets: calibration, sample, heldout, attacked, other-alphabets)
+temp/scanfix/before-cal/SignsOfAI.Calibration raid --in <set input> --out temp/scanfix/<set>.before.jsonl
+temp/scanfix/after-cal/SignsOfAI.Calibration  raid --in <set input> --out temp/scanfix/<set>.after.jsonl
+
+$PY -I tools/raid/lookalike_runs.py compare --dir temp/scanfix \
+    --attacked-csv temp/raid/out/attacks/attacked.csv --before <commit> --after <commit> \
+    --out Docs/Detection/lookalike-runs.json
+```
+
+The numbers on `DETECTION.md` stay those of the engine it measured; the page only points at this file.
+
 ## Things that are easy to get wrong
 
 - **Scores go to RAID divided by 100.** RAID's threshold search starts at the mean of the human scores

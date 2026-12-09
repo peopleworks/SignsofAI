@@ -751,4 +751,20 @@ public class EvidenceReportTests
         Assert.True(report.IndexOf("Checkable facts found:", StringComparison.Ordinal)
                     < report.IndexOf("## Checkable facts", StringComparison.Ordinal));
     }
+
+    [Fact]
+    public void A_letter_that_may_be_the_writers_own_alphabet_is_not_listed_as_a_substitution()
+    {
+        // The table has no column for the word, so the row label is the only place the page that goes
+        // to a committee can tell a substituted letter from a quoted one.
+        var cyrillicA = char.ConvertFromUtf32(0x0430);
+        var cyrillicE = char.ConvertFromUtf32(0x0435);
+        var text = $"We must d{cyrillicE}lve into it. In Serbian we say {cyrillicA} where English says but.";
+
+        var report = EvidenceReport.ToMarkdown(new AiWritingAnalyzer().Analyze(text, "en"));
+
+        Assert.Contains("| Letter from another alphabet | `U+0435` |", report);
+        Assert.Contains("| Letter that can be read as Latin | `U+0430` |", report);
+        Assert.Contains("it may be the writer's own alphabet", report);
+    }
 }

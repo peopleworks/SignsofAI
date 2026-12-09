@@ -140,7 +140,7 @@
       "text": "These are not judgements about the writing and they did not move the score. Each is either present in the file or it is not."
     },
     "characters.explanation": {
-      "text": "Several of these have ordinary explanations — word processors insert soft hyphens and unusual spaces on their own, and any copy-paste can carry them. Invisible characters and letters borrowed from another alphabet are harder to arrive at by accident, though pasting text can do it. This table says what is in the file, not how it got there."
+      "text": "Several of these have ordinary explanations — word processors insert soft hyphens and unusual spaces on their own, and any copy-paste can carry them. Invisible characters, and letters of another alphabet inside a mostly Latin word, are harder to arrive at by accident, though pasting text can do it. A row that says a letter can be read as Latin is different: it may be the writer's own alphabet, quoted or typed with the keyboard set to it. This table says what is in the file, not how it got there."
     },
     "characters.ordered": {
       "text": "Listed with the characters hardest to arrive at by accident first, then in the order they appear in the file."

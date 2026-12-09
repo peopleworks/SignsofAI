@@ -79,9 +79,11 @@ public sealed record ArtifactOccurrence
     public string? Word { get; init; }
 
     /// <summary>
-    /// True when the character is one that typing simply does not produce, as opposed to one an
-    /// ordinary paste from a web page or a PDF leaves behind. Only strong artifacts can make a
-    /// document read as <see cref="ArtifactPattern.Systematic"/>.
+    /// True when the occurrence is one that typing simply does not produce, as opposed to one an
+    /// ordinary paste from a web page or a PDF leaves behind. For a lookalike it depends on the word, not
+    /// on the character: strong when Latin letters are at least half of it, and otherwise a letter that
+    /// can be read as Latin and may be ordinary writing in another alphabet. Only strong artifacts can
+    /// make a document read as <see cref="ArtifactPattern.Systematic"/>.
     /// </summary>
     public required bool IsStrong { get; init; }
 

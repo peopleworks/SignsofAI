@@ -46,7 +46,7 @@ def times(x):
     return {2: "twice", 3: "three times", 4: "four times", 5: "five times"}.get(n, f"{n} times")
 
 
-def build(r: dict, a: dict, lb: dict, commit: str, run_date: str) -> str:
+def build(r: dict, a: dict, lb: dict, commit: str, run_date: str, scanner_change: dict | None = None) -> str:
     s = r["sample"]
     pd_ = r["perDomainThreshold"]
     single = r["singleThreshold"]
@@ -377,13 +377,20 @@ def build(r: dict, a: dict, lb: dict, commit: str, run_date: str) -> str:
       f"reason computed from the text: {n_script} are written in another script, where those letters are the "
       f"alphabet, and {n_nolatin} have no Latin letter left to disguise.")
     w("")
-    w("**What the homoglyph attack still moves.** The scanner counts a disguised word only when Latin letters are at "
-      "least half of it, so that a Greek or Cyrillic word quoted in English is not called a disguise. RAID's attack "
-      "replaces every letter it can. In words such as *crucial*, *intricate* or a capitalised *Moreover* the "
-      "substitutes become the majority. Those words are neither reported nor restored, so the rules that need them "
-      "miss, while the document as a whole is still reported. Closing this is a change of behaviour, so it was not "
-      "made here: it needs its own measurement against human text, because a Greek or Cyrillic word is sometimes "
-      "exactly what the writer meant.")
+    w("**What the homoglyph attack still moved.** In the engine measured here, the scanner counted a substituted word "
+      "only when Latin letters were at least half of it, so that a Greek or Cyrillic word quoted in English would not "
+      "be called a substitution. RAID's attack replaces every letter it can. In words such as *crucial*, *intricate* or a "
+      "capitalised *Moreover* the substitutes became the majority. Those words were neither reported nor restored, so "
+      "the rules that need them missed, while the document as a whole was still reported. Closing this was a change "
+      "of behaviour, so it was not made inside this measurement.")
+    if scanner_change:
+        w("")
+        w(f"The scanner was changed after this run. The change was compared before (`{scanner_change['before']}`) and "
+          f"after (`{scanner_change['after']}`) on the texts this page measured, on RAID's other unattacked rows that hold "
+          "such a character, on news sentences "
+          "in Cyrillic and Greek, and under the same attack; part of that text also shaped the change, and the file "
+          f"says which ([lookalike-runs.json](Detection/lookalike-runs.json)). The numbers on this page are from the "
+          f"engine at `{commit[:7]}`.")
     w("")
     w("### For scale: RAID's leaderboard")
     w("")
@@ -466,7 +473,8 @@ def main() -> None:
     args = ap.parse_args()
     d = Path(args.dir)
     load = lambda n: json.loads((d / n).read_text(encoding="utf-8"))
-    page = build(load("results.json"), load("attacks.json"), load("leaderboard-scale.json"), args.commit, args.run_date)
+    page = build(load("results.json"), load("attacks.json"), load("leaderboard-scale.json"), args.commit, args.run_date,
+                 scanner_change=load("lookalike-runs.json")["engine"] if (d / "lookalike-runs.json").exists() else None)
     Path(args.out).write_text(page, encoding="utf-8", newline="\n")
     print(f"wrote {args.out} ({len(page.splitlines())} lines)")
 

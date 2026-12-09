@@ -187,12 +187,14 @@ public static class EvidenceReport
                 // Word inserts them unprompted — and one letter borrowed from another alphabet. In
                 // document order the innocent two hundred fill the table and the one occurrence that
                 // is hard to arrive at by accident falls off the end. IsStrong is the scanner's own
-                // published distinction, not a new judgement invented for the page.
+                // published distinction, not a new judgement invented for the page. For a lookalike it
+                // is a property of the word: a letter that may be the writer's own alphabet is not
+                // strong, and sorts with the other things ordinary writing produces.
                 foreach (var occurrence in result.Artifacts.Occurrences
                              .OrderByDescending(a => a.IsStrong)
                              .ThenBy(a => a.Line).ThenBy(a => a.Column)
                              .Take(rows))
-                    sb.Append("| ").Append(Cell(Describe(occurrence.Kind))).Append(" | `")
+                    sb.Append("| ").Append(Cell(Describe(occurrence))).Append(" | `")
                       .Append(occurrence.CodePoint).Append("` | ").Append(occurrence.Line)
                       .Append(" | ").Append(occurrence.Column).AppendLine(" |");
                 if (result.Artifacts.Occurrences.Count > rows)
@@ -697,6 +699,15 @@ public static class EvidenceReport
         hr { border: 0; border-top: 1px solid #8884; margin: 2rem 0; }
         @media print { body { margin: 0; max-width: none; } }
         """;
+
+    /// <summary>
+    /// The same codepoint can be a substitution in one word and a quoted letter in the next, and this
+    /// table has no column for the word, so the row label is where the difference has to show.
+    /// </summary>
+    private static string Describe(ArtifactOccurrence occurrence) =>
+        occurrence is { Kind: ArtifactKind.LookalikeLetter, IsStrong: false }
+            ? "Letter that can be read as Latin"
+            : Describe(occurrence.Kind);
 
     private static string Describe(ArtifactKind kind) => kind switch
     {

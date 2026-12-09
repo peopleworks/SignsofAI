@@ -101,8 +101,8 @@
       "sourceHash": "ef2b9ee79830caa2daacf6d023b0345063d3e8265bd8e7ea2c947db69aa331fd"
     },
     "characters.explanation": {
-      "text": "Varios de estos tienen explicaciones ordinarias: los procesadores de texto insertan guiones opcionales y espacios inusuales por su cuenta, y cualquier copiar y pegar puede arrastrarlos. Los caracteres invisibles y las letras tomadas de otro alfabeto son más difíciles de alcanzar por accidente, aunque pegar texto también puede producirlos. Esta tabla dice qué hay en el archivo, no cómo llegó ahí.",
-      "sourceHash": "45665173203e2e386877d1e71eace1a25ac4a64f8190832b92b44b12d7c2d827"
+      "text": "Varios de estos tienen explicaciones ordinarias: los procesadores de texto insertan guiones opcionales y espacios inusuales por su cuenta, y cualquier copiar y pegar puede arrastrarlos. Los caracteres invisibles, y las letras de otro alfabeto dentro de una palabra mayormente latina, son más difíciles de alcanzar por accidente, aunque pegar texto también puede producirlos. Una fila que dice que una letra puede leerse como latina es distinta: puede ser el alfabeto de quien escribe, citado o tecleado con el teclado puesto en él. Esta tabla dice qué hay en el archivo, no cómo llegó ahí.",
+      "sourceHash": "1608a45ea60538ca0c60f12db4718d28d9292250a04348bb4b32fd583b95d0b5"
     },
     "characters.ordered": {
       "text": "Se listan primero los caracteres más difíciles de obtener por accidente, y después en el orden en que aparecen en el fichero.",
