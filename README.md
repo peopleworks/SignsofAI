@@ -145,6 +145,15 @@ statistics, and per-finding fixes update **as you write**.
 | **Statistical** | **Burstiness** — sentence-length uniformity. Machine text hovers at 0.0–0.2; human prose 0.6–0.8 |
 
 - **Sentence-rhythm visualization** — a per-sentence bar chart that makes *burstiness* visible.
+- **Character scan** — a list of characters at an exact line and column, which is a fact about the
+  file and not a judgement of its prose: zero-width characters, hidden tags, and letters of another
+  alphabet standing where Latin ones would. A substituted letter is restored before any rule reads
+  the text, so swapping the "e" of *delve* for its Cyrillic twin does not switch the rule off. A
+  letter that may just as well be ordinary writing in another alphabet (a quoted Cyrillic word, a key
+  pressed with the keyboard set to another layout) gets a weaker note that says so, and never counts
+  as evidence that a tool processed the file. None of it feeds the score. What that distinction
+  moved on text that was not attacked is in
+  [`Docs/Detection/lookalike-runs.json`](Docs/Detection/lookalike-runs.json).
 - **Per-finding recommendations** — every flagged tell carries a concrete fix and the research behind it.
 - **Live rewrite (on-device, no key)** — your text and a de-AI-ified version side by side, rebuilt on
   every keystroke, with the score dropping as you go. It runs off the rule-pack — no model, no network,
@@ -215,7 +224,7 @@ the engine lives in `SignsOfAI.Core` — pure .NET, no browser — the server ju
 | `check_originality` | overlap % and shared passages across 2+ documents | 🔒 on-device |
 | `search_catalog` | search the catalog of AI-writing signs (EN/ES) | 🔒 on-device |
 | `extract_distinctive_phrases` | distinctive phrases + ready-made web-search links | 🔒 on-device |
-| `inspect_characters` | invisible characters & letters impersonating Latin ones, with line/column | 🔒 on-device |
+| `inspect_characters` | invisible characters & letters of another alphabet that read as Latin ones, with line/column | 🔒 on-device |
 | `check_citations` | where a document contradicts its own bibliography, with the line of each | 🔒 on-device |
 | `compare_to_baseline` | how a piece sits against the same writer's earlier work, on their own scale | 🔒 on-device |
 | `write_report` | the whole analysis as a document to keep, forward, or take to a committee | 🔒 on-device |
@@ -362,7 +371,7 @@ SignsOfAI.slnx
 │     ├─ Engine/                #   OnnxPerplexityEngine, OnnxEmbeddingEngine (lazy-load + idle-unload)
 │     └─ Config/                #   model profiles, calibration, embedding + web-search options
 └─ tests/
-   └─ SignsOfAI.Core.Tests      # xUnit (120+, incl. guards for the community locale files)
+   └─ SignsOfAI.Core.Tests      # xUnit, incl. guards for the community locale files
 ```
 
 The Core engines are decoupled from the UI and server — the CLI, the Blazor app, and the API all reuse them.
@@ -391,6 +400,7 @@ signsofai check README.md                 # pretty report
 signsofai check article.docx --lang en    # Word documents too
 signsofai check post.md --json            # machine-readable
 signsofai check post.md --max-score 40    # exit 1 if it reads too much like AI → fails CI
+signsofai check essay.docx --fail-on-artifacts  # exit 1 on characters typing cannot produce
 signsofai check post.md --rules my-style.json   # your custom catalog
 signsofai check ensayo.txt --lang es --reader-lang en --report out.md
 ```

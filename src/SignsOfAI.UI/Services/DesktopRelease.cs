@@ -20,7 +20,7 @@ namespace SignsOfAI.UI.Services;
 public static class DesktopRelease
 {
     /// <summary>The published version, without the <c>desktop-v</c> prefix its tag carries.</summary>
-    public const string Version = "0.8.1";
+    public const string Version = "0.8.2";
 
     /// <summary>
     /// The installer, which is what the page offers first. It installs for the current user only, so

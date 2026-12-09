@@ -95,7 +95,7 @@ Turnitin publica algo parecido: un porcentaje del texto que pudo haber pasado po
 Casi todo el archivo de pruebas trata de lo que **nunca** debe marcarse, porque un falso positivo aquí no es una opinión discutible sobre cómo escribe alguien. Es una afirmación falsa sobre lo que hay en su archivo.
 
 - `Spanish_is_never_flagged_for_being_Spanish` — «análisis», «señora», «pingüinera». Las letras latinas con tilde están deliberadamente ausentes de la tabla de sosias. Una herramienta que tratara la «á» como impostora sería exactamente el instrumento del que se acusa a toda esta categoría.
-- `A_real_Greek_word_is_left_alone` — «α-helix» es una letra griega *al lado* de una palabra latina, no una escondida *dentro* de ella. La decisión se toma por racha de letras: una sosia solo cuenta cuando las latinas son mayoría en la racha donde está. Esa es la forma de una sustitución, y no la de una palabra real de otro alfabeto.
+- `A_real_Greek_word_is_left_alone` — «α-helix» es una letra griega *al lado* de una palabra latina, no una escondida *dentro* de ella. La decisión se toma por racha de letras: una sosia se informa como un hecho solo cuando las latinas son al menos la mitad de la palabra donde está. Esa es la forma de una sustitución, y no la de una palabra real de otro alfabeto. Pasada esa línea la herramienta antes callaba, y desde la 0.8.2 deja una nota más débil: esta letra no es la latina pero puede leerse como ella, y si la palabra iba en otro alfabeto, no hay nada raro. Quien cita su propio idioma recibe esa frase y nada más fuerte, por mucho que cite.
 - `An_emoji_sequence_is_not_an_artifact` — un unidor de ancho cero es como se construye un emoji de varias personas.
 - `Join_controls_are_left_alone_in_the_scripts_that_need_them` — en persa, árabe y las escrituras índicas ese mismo carácter es ortografía normal.
 
@@ -129,8 +129,8 @@ El motor, las reglas y las pruebas están en [GitHub](https://github.com/peoplew
 
 ---
 
-*Escrito por un humano y revisado con la herramienta que describe: **11/100, mayormente humano**, variabilidad 0.68, unas 1.990 palabras.*
+*Escrito por un humano y revisado con la herramienta que describe, en su versión 0.8.2: **11/100, sin señales por encima del umbral medido**, variabilidad 0.68, unas 2.110 palabras.*
 
-*Además dispara su propia comprobación nueva, que es mejor demostración que cualquiera que yo pudiera montar. Tres letras cirílicas —los ejemplos de arriba, en la línea 37 y la línea 64—. El reporte las llama **presentes, sin repartirse**, que es exactamente lo correcto: están en dos sitios porque las escribí ahí a propósito, y esa no es la forma de un documento por el que ha pasado una herramienta.*
+*Además dispara su propia comprobación, que es mejor demostración que cualquiera que yo pudiera montar. Tres letras cirílicas —los ejemplos de arriba, en la línea 37 y la línea 64—. El reporte las cuenta como **sin repartirse por el documento**, que es exactamente lo correcto: están en dos sitios porque las escribí ahí a propósito, y esa no es la forma de un documento por el que ha pasado una herramienta. Y en los dos sitios donde nombro una letra cirílica suelta, en la línea 25 y la línea 47, deja la nota más débil: una letra que puede leerse como latina, y que puede ser simplemente otro alfabeto. También es lo correcto: yo quería decir la letra cirílica.*
 
 *Las dejé. Borrar mis propios ejemplos para sacar un reporte más limpio sería la misma jugada que un autor de detectores reescribiendo en silencio alrededor de un falso positivo — y prefiero que usted pueda ver la cosa funcionando conmigo.*

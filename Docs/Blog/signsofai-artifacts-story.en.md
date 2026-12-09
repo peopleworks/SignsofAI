@@ -95,7 +95,7 @@ Turnitin ships something adjacent — a percentage of text that may have been th
 Most of the test file is about what must **never** be flagged, because a false positive here is not a debatable opinion about someone's writing. It is a wrong statement about what is in their file.
 
 - `Spanish_is_never_flagged_for_being_Spanish` — "análisis", "señora", "pingüinera". Accented Latin letters are deliberately absent from the lookalike table. A tool that treated "á" as an impostor would be exactly the instrument this whole category is criticised for being.
-- `A_real_Greek_word_is_left_alone` — "α-helix" is a Greek letter *beside* a Latin word, not one hiding *inside* one. The decision is made per run of letters: a lookalike only counts when Latin letters are the majority of the run it sits in. That is the shape of a substitution, and not the shape of a real word from another alphabet.
+- `A_real_Greek_word_is_left_alone` — "α-helix" is a Greek letter *beside* a Latin word, not one hiding *inside* one. The decision is made per run of letters: a lookalike is reported as a fact only when Latin letters are at least half of the word it sits in. That is the shape of a substitution, and not the shape of a real word from another alphabet. Past that line the tool used to say nothing, and since 0.8.2 it leaves a weaker note instead: this letter is not the Latin one but can be read as it, and if the word was meant in another alphabet, nothing is wrong. A student quoting their own language gets that sentence and nothing stronger, however often they quote.
 - `An_emoji_sequence_is_not_an_artifact` — a zero-width joiner is how a multi-person emoji is built.
 - `Join_controls_are_left_alone_in_the_scripts_that_need_them` — in Persian, Arabic and the Indic scripts, that same character is ordinary orthography.
 
@@ -129,8 +129,8 @@ The engine, the rules and the tests are MIT on [GitHub](https://github.com/peopl
 
 ---
 
-*Written by a human and checked with the tool it describes: **14/100, reads mostly human**, burstiness 0.70, about 1,920 words.*
+*Written by a human and checked with the tool it describes, as of 0.8.2: **13/100, no signs above the measured boundary**, burstiness 0.71, about 2,040 words.*
 
-*It also trips its own new check, which is a better demonstration than anything I could have staged. Four Cyrillic "e" — the examples above, at line 37 and line 64. The report calls them **present, not spread**, which is exactly right: they sit in two places because I typed them there on purpose, and that is not the shape of a document a tool has been through.*
+*It also trips its own check, which is a better demonstration than anything I could have staged. Four Cyrillic "e" — the examples above, at line 37 and line 64. The report counts them as **not spread through the document**, which is exactly right: they sit in two places because I typed them there on purpose, and that is not the shape of a document a tool has been through. And in the two places where I name a Cyrillic letter on its own, at line 25 and line 47, it leaves the weaker note: a letter that can be read as a Latin one, and may simply be another alphabet. That is right too. I meant the Cyrillic letter.*
 
 *I left them in. Editing my own examples away to get a cleaner report would be the same move as a detector author quietly rewording around a false positive — and I would rather you could see the thing working on me.*
